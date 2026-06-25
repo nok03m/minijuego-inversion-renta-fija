@@ -1,434 +1,595 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>El Tesoro de la Estabilidad Financiera</title>
-
-<style>
-body{
-    background:#121212;
-    color:#f5e6c8;
-    font-family:Georgia, serif;
-    text-align:center;
-    padding:20px;
-    margin:0;
-}
-
-#game{
-    max-width:900px;
-    margin:auto;
-}
-
-.card{
-    background:#1f1f1f;
-    padding:25px;
-    border:2px solid #c8a96b;
-    border-radius:12px;
-    box-shadow:0 0 15px rgba(255,215,0,.2);
-    margin-top:20px;
-}
-
-button{
-    display:block;
-    width:100%;
-    margin:10px 0;
-    padding:12px;
-    background:#4b382a;
-    color:white;
-    border:none;
-    border-radius:8px;
-    cursor:pointer;
-    font-size:16px;
-}
-
-button:hover{
-    background:#6d4c2e;
-}
-
-.success{
-    color:#7CFC00;
-}
-
-.fail{
-    color:#ff6961;
-}
-
-h1,h2{
-    color:#d4af37;
-}
-</style>
-
-</head>
-<body>
-
-<div id="game">
-    <h1>🏰 El Tesoro de la Estabilidad Financiera</h1>
-
-    <div id="screen">
-        <div class="card">
-            <h2>Introducción</h2>
-
-            <p>
-            Durante siglos, los sabios del reino ocultaron el legendario
-            Tesoro de la Estabilidad Financiera.
-            Para reclamarlo deberás atravesar tres peligrosas mazmorras,
-            derrotar guardianes y descifrar antiguos pergaminos sobre
-            la inversión en renta fija.
-            </p>
-
-            <p>
-            Necesitas obtener al menos 3 respuestas correctas de 5
-            para abrir la puerta hacia la siguiente mazmorra.
-            </p>
-
-            <button onclick="startGame()">
-                ⚔️ Comenzar Aventura
-            </button>
-        </div>
-    </div>
-</div>
-
-<script>
-
-// ============================
-// DATOS DEL JUEGO
-// ============================
-
-const dungeons = [
-{
-name: "Las Catacumbas de la Renta Fija",
-difficulty: "Fácil",
-questions: [
-{
-question: "El Guardián de Piedra pregunta: ¿Qué es una inversión de renta fija?",
-options: [
-"Comprar parte de una empresa",
-"Prestar dinero a un emisor a cambio de intereses",
-"Apostar sobre el precio del oro",
-"Comprar criptomonedas"
-],
-correct: 1,
-feedback: "Correcto. En renta fija actúas como prestamista."
-},
-{
-question: "¿Por qué se llama renta fija?",
-options: [
-"Porque siempre gana lo mismo",
-"Porque nunca tiene riesgo",
-"Porque las condiciones de pago son conocidas de antemano",
-"Porque la inflación no la afecta"
-],
-correct: 2,
-feedback: "Correcto. Los pagos suelen conocerse previamente."
-},
-{
-question: "¿Cuál es un ejemplo clásico de renta fija?",
-options: [
-"Acciones",
-"CDT",
-"NFT",
-"Criptomonedas"
-],
-correct: 1,
-feedback: "Correcto. Los CDT son instrumentos de renta fija."
-},
-{
-question: "¿Quién puede emitir bonos?",
-options: [
-"Solo gobiernos",
-"Solo bancos",
-"Empresas y gobiernos",
-"Solo inversionistas"
-],
-correct: 2,
-feedback: "Correcto. Tanto entidades públicas como privadas."
-},
-{
-question: "¿Qué recibe normalmente el inversionista?",
-options: [
-"Dividendos",
-"Cupones o intereses",
-"Acciones gratis",
-"Tokens"
-],
-correct: 1,
-feedback: "Correcto. Los cupones son pagos periódicos."
-}
-]
-},
-
-{
-name: "El Laberinto del Interés",
-difficulty: "Intermedio",
-questions: [
-{
-question: "¿Qué suele ocurrir con el precio de un bono cuando suben las tasas?",
-options: [
-"Sube",
-"Baja",
-"No cambia",
-"Se duplica"
-],
-correct: 1,
-feedback: "Correcto. Precio y tasa suelen moverse en sentido contrario."
-},
-{
-question: "¿Qué es el riesgo de emisor?",
-options: [
-"Que el emisor no pueda pagar",
-"Que baje la inflación",
-"Que aumente la liquidez",
-"Que cierre la bolsa"
-],
-correct: 0,
-feedback: "Correcto. También llamado riesgo de default."
-},
-{
-question: "¿Qué es el riesgo de liquidez?",
-options: [
-"No recibir intereses",
-"Dificultad para vender rápidamente",
-"Perder todas las ganancias",
-"Aumento de inflación"
-],
-correct: 1,
-feedback: "Correcto. Puede costar vender el activo."
-},
-{
-question: "¿Por qué la inflación preocupa al inversionista?",
-options: [
-"Aumenta el valor real",
-"Reduce el poder adquisitivo",
-"Elimina impuestos",
-"Genera ganancias extra"
-],
-correct: 1,
-feedback: "Correcto. El dinero futuro compra menos."
-},
-{
-question: "¿Cuál suele tener menor riesgo?",
-options: [
-"Bonos soberanos sólidos",
-"Memecoins",
-"Criptomonedas",
-"Acciones especulativas"
-],
-correct: 0,
-feedback: "Correcto. Generalmente son más estables."
-}
-]
-},
-
-{
-name: "La Torre de la Inflación y el Rendimiento",
-difficulty: "Avanzado",
-questions: [
-{
-question: "Si ganas 8% nominal y la inflación es 5%, ¿cuál es el rendimiento real aproximado?",
-options: [
-"13%",
-"8%",
-"5%",
-"3%"
-],
-correct: 3,
-feedback: "Correcto. Aproximadamente 3%."
-},
-{
-question: "¿Qué buscan proteger los bonos indexados?",
-options: [
-"La inflación",
-"Las acciones",
-"Las criptomonedas",
-"La liquidez"
-],
-correct: 0,
-feedback: "Correcto. Protegen el poder adquisitivo."
-},
-{
-question: "¿Qué suele mostrar una curva de rendimiento normal?",
-options: [
-"Tasas largas mayores",
-"Tasas largas menores",
-"Todas iguales",
-"Tasas negativas"
-],
-correct: 0,
-feedback: "Correcto. Más plazo suele exigir más rentabilidad."
-},
-{
-question: "¿Qué mide la duración de un bono?",
-options: [
-"Su color",
-"Su tamaño",
-"Su sensibilidad a tasas",
-"Su liquidez"
-],
-correct: 2,
-feedback: "Correcto. Es una medida de riesgo de tasa."
-},
-{
-question: "¿Qué bono suele ser más sensible a cambios de tasas?",
-options: [
-"Corto plazo",
-"Mediano plazo",
-"Largo plazo",
-"Todos igual"
-],
-correct: 2,
-feedback: "Correcto. Mayor duración = mayor sensibilidad."
-}
-]
-}
-];
-
-// ============================
-// VARIABLES
-// ============================
-
-let dungeonIndex = 0;
-let questionIndex = 0;
-let score = 0;
-
-// ============================
-// FUNCIONES
-// ============================
-
-function startGame(){
-    dungeonIndex = 0;
-    loadDungeon();
-}
-
-function loadDungeon(){
-    score = 0;
-    questionIndex = 0;
-    showQuestion();
-}
-
-function showQuestion(){
-
-    const dungeon = dungeons[dungeonIndex];
-    const q = dungeon.questions[questionIndex];
-
-    let html = `
-    <div class="card">
-        <h2>${dungeon.name}</h2>
-        <p>Dificultad: ${dungeon.difficulty}</p>
-        <p><strong>Pergamino ${questionIndex+1} / 5</strong></p>
-        <p>${q.question}</p>
-    `;
-
-    q.options.forEach((option,index)=>{
-        html += `
-        <button onclick="answer(${index})">
-            ${String.fromCharCode(65+index)}. ${option}
-        </button>
-        `;
-    });
-
-    html += "</div>";
-
-    document.getElementById("screen").innerHTML = html;
-}
-
-function answer(choice){
-
-    const dungeon = dungeons[dungeonIndex];
-    const q = dungeon.questions[questionIndex];
-
-    if(choice === q.correct){
-        score++;
-        alert("✅ " + q.feedback);
-    }else{
-        alert("❌ Incorrecto.\n\n" + q.feedback);
-    }
-
-    questionIndex++;
-
-    if(questionIndex < 5){
-        showQuestion();
-    }else{
-        finishDungeon();
-    }
-}
-
-function finishDungeon(){
-
-    if(score >= 3){
-
-        if(dungeonIndex === dungeons.length - 1){
-
-            document.getElementById("screen").innerHTML = `
-            <div class="card">
-                <h2 class="success">🏆 VICTORIA FINAL</h2>
-
-                <p>
-                Has conquistado las tres mazmorras y encontrado
-                el Tesoro de la Estabilidad Financiera.
-                </p>
-
-                <p>
-                Ahora comprendes los secretos de la renta fija,
-                el riesgo, la inflación y los rendimientos.
-                </p>
-
-                <button onclick="startGame()">
-                Jugar de Nuevo
-                </button>
-            </div>
-            `;
-
-        }else{
-
-            document.getElementById("screen").innerHTML = `
-            <div class="card">
-                <h2 class="success">🚪 Mazmorra Superada</h2>
-
-                <p>
-                Has conseguido ${score}/5 respuestas correctas.
-                </p>
-
-                <p>
-                La puerta mágica se abre hacia la siguiente mazmorra.
-                </p>
-
-                <button onclick="nextDungeon()">
-                Continuar
-                </button>
-            </div>
-            `;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Inversión en la Cripta: Renta Fija</title>
+    <style>
+        /* --- ESTILOS BASE Y TEMÁTICA --- */
+        :root {
+            --bg-dark: #0d0d12;
+            --neon-cyan: #00ffff;
+            --neon-magenta: #ff00ff;
+            --gold-medieval: #d4af37;
+            --text-light: #e0e0e0;
+            --door-closed: #8b0000;
+            --door-open: #00ff00;
         }
 
-    }else{
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Courier New', Courier, monospace;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+            /* Evita el scroll en móviles al tocar */
+        }
 
-        document.getElementById("screen").innerHTML = `
-        <div class="card">
-            <h2 class="fail">☠️ GAME OVER</h2>
+        h1,
+        h2,
+        h3 {
+            text-align: center;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px var(--neon-magenta);
+        }
 
-            <p>
-            Solo obtuviste ${score}/5 respuestas correctas.
-            </p>
+        .hidden {
+            display: none !important;
+        }
 
-            <p>
-            Los guardianes te permiten volver a intentarlo.
-            Estudia los pergaminos y regresa más sabio.
-            </p>
+        /* --- CONTENEDORES PRINCIPALES --- */
+        #game-wrapper {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
 
-            <button onclick="loadDungeon()">
-            Reintentar Mazmorra
-            </button>
+        /* --- MENÚ INICIAL Y PANTALLA FINAL --- */
+        .overlay-screen {
+            position: absolute;
+            z-index: 100;
+            width: 90%;
+            max-width: 600px;
+            background: rgba(13, 13, 18, 0.95);
+            border: 2px solid var(--neon-magenta);
+            box-shadow: 0 0 20px var(--neon-magenta);
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        .btn {
+            background: transparent;
+            border: 2px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 1.2rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            background: var(--neon-cyan);
+            color: var(--bg-dark);
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        /* --- HUD --- */
+        #hud {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            z-index: 50;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+            font-weight: bold;
+            pointer-events: none;
+            text-shadow: 0 0 5px var(--neon-cyan);
+        }
+
+        /* --- MUNDO 2.5D --- */
+        #viewport-container {
+            /* Contenedor que aplicará el zoom matemático */
+            transform-origin: center center;
+        }
+
+        #viewport {
+            width: 800px;
+            height: 600px;
+            perspective: 800px;
+            overflow: hidden;
+            border: 4px solid var(--neon-cyan);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+            position: relative;
+            background: radial-gradient(circle, #2a2a35 0%, #0d0d12 80%);
+        }
+
+        #world-floor {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-style: preserve-3d;
+            transform: rotateX(45deg) scale(1.2);
+            background-image:
+                linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .entity {
+            position: absolute;
+            transform: rotateX(-45deg);
+            transform-origin: bottom center;
+            transition: top 0.1s, left 0.1s;
+        }
+
+        #player {
+            width: 30px;
+            height: 50px;
+            background: var(--neon-cyan);
+            box-shadow: 0 0 15px var(--neon-cyan);
+            border-radius: 5px 5px 0 0;
+            z-index: 10;
+        }
+
+        .scroll {
+            width: 20px;
+            height: 30px;
+            background: var(--gold-medieval);
+            box-shadow: 0 0 10px var(--gold-medieval);
+            border: 2px solid #fff;
+            animation: float 2s infinite ease-in-out;
+        }
+
+        #door {
+            width: 80px;
+            height: 100px;
+            background: var(--door-closed);
+            box-shadow: inset 0 0 20px #000;
+            top: 20px;
+            left: 360px;
+            border: 2px solid #333;
+        }
+
+        @keyframes float {
+            0% {
+                transform: rotateX(-45deg) translateY(0);
+            }
+
+            50% {
+                transform: rotateX(-45deg) translateY(-10px);
+            }
+
+            100% {
+                transform: rotateX(-45deg) translateY(0);
+            }
+        }
+
+        /* --- MODAL DEL QUIZ --- */
+        #quiz-modal {
+            position: absolute;
+            z-index: 200;
+            width: 90%;
+            max-width: 500px;
+            background: rgba(20, 20, 20, 0.98);
+            border: 2px solid var(--gold-medieval);
+            box-shadow: 0 0 20px var(--gold-medieval);
+            padding: 20px;
+            border-radius: 5px;
+            text-align: left;
+            box-sizing: border-box;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            background: #2a2a35;
+            border: 1px solid var(--text-light);
+            color: var(--text-light);
+            padding: 10px;
+            margin: 5px 0;
+            text-align: left;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: clamp(0.8rem, 2vw, 1rem);
+        }
+
+        .option-btn:hover {
+            background: var(--gold-medieval);
+            color: #000;
+        }
+
+        #instructions {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            color: gray;
+        }
+
+        /* --- CONTROLES MÓVILES (D-PAD) --- */
+        #mobile-controls {
+            position: fixed;
+            left: 50%;
+            bottom: 10px;
+            transform: translateX(-50%);
+            z-index: 150;
+            display: none;
+
+            grid-template-columns: 60px 60px 60px;
+            grid-template-rows: 60px 60px;
+            gap: 8px;
+        }
+
+        .dpad-btn {
+            background: rgba(0, 255, 255, 0.2);
+            border: 2px solid var(--neon-cyan);
+            border-radius: 8px;
+            color: white;
+            font-size: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dpad-btn:active {
+            background: var(--neon-cyan);
+            color: black;
+        }
+
+        #btn-up {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        #btn-left {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        #btn-down {
+            grid-column: 2;
+            grid-row: 2;
+        }
+
+        #btn-right {
+            grid-column: 3;
+            grid-row: 2;
+        }
+
+        @media (max-width: 520px) {
+            #mobile-controls {
+                display: grid;
+            }
+
+            #instructions {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="game-wrapper">
+        <div id="main-menu" class="overlay-screen">
+            <h1>Renta Fija: La Bóveda</h1>
+            <p>Encuentra los 5 pergaminos y demuestra tu conocimiento para escapar.</p>
+            <h3>Selecciona la Dificultad:</h3>
+            <button class="btn" onclick="startGame('facil')">Fácil</button>
+            <button class="btn" onclick="startGame('normal')">Normal</button>
+            <button class="btn" onclick="startGame('dificil')">Difícil</button>
         </div>
-        `;
-    }
-}
 
-function nextDungeon(){
-    dungeonIndex++;
-    loadDungeon();
-}
+        <div id="hud" class="hidden">
+            <span id="hud-diff">Dificultad: --</span>
+            <span id="hud-scrolls">Pergaminos: 0/5</span>
+            <span id="hud-score">Aciertos: 0/3</span>
+        </div>
 
-</script>
+        <div id="viewport-container" class="hidden">
+            <div id="viewport">
+                <div id="world-floor">
+                    <div id="door" class="entity"></div>
+                    <div id="player" class="entity"></div>
+                </div>
+                <div id="instructions">Usa WASD / Flechas para moverte. Toca los pergaminos amarillos.</div>
+            </div>
+        </div>
+
+        <div id="mobile-controls" class="hidden">
+            <div id="btn-up" class="dpad-btn">▲</div>
+            <div id="btn-left" class="dpad-btn">◄</div>
+            <div id="btn-down" class="dpad-btn">▼</div>
+            <div id="btn-right" class="dpad-btn">►</div>
+        </div>
+
+        <div id="quiz-modal" class="hidden">
+            <h3 id="quiz-topic" style="color: var(--gold-medieval);">Tema</h3>
+            <p id="quiz-question">Pregunta</p>
+            <div id="quiz-options"></div>
+        </div>
+
+        <div id="end-screen" class="overlay-screen hidden">
+            <h1 id="end-title">Resultado</h1>
+            <p id="end-narrative">Narrativa</p>
+            <hr style="border-color: #333;">
+            <h3>Estadísticas:</h3>
+            <p>Dificultad: <span id="stat-diff"></span></p>
+            <p>Aciertos: <span id="stat-correct"></span></p>
+            <p>Errores: <span id="stat-wrong"></span></p>
+            <p>Éxito: <span id="stat-percent"></span>%</p>
+            <button class="btn" onclick="location.reload()">Reintentar</button>
+        </div>
+    </div>
+
+    <script>
+        /* --- BASE DE DATOS DE PREGUNTAS --- */
+        const questionBank = {
+            facil: [
+                { topic: "Bonos", q: "¿Quién emite un bono cuando necesita financiarse?", options: ["Un banco o gobierno", "Un individuo para comprar casa", "Solo empresas tecnológicas", "Organizaciones sin fines de lucro"], answer: 0 },
+                { topic: "CDT", q: "¿Qué significa que un CDT sea a 'término fijo'?", options: ["La tasa cambia diariamente", "No puedes retirar el dinero hasta la fecha pactada", "Solo puedes depositar una vez al mes", "El banco te cobra una cuota fija"], answer: 1 },
+                { topic: "Tasas", q: "Si inviertes a una tasa del 10% Efectiva Anual (EA), ¿cada cuánto se liquida tu ganancia principal?", options: ["Diariamente", "Mensualmente", "Anualmente", "Cada década"], answer: 2 },
+                { topic: "Riesgo", q: "¿Qué pasa si la entidad donde invertiste en renta fija quiebra?", options: ["Ganas el doble por compensación", "El gobierno siempre paga todo", "Existe riesgo de perder tu inversión", "El CDT se transfiere a criptomonedas"], answer: 2 },
+                { topic: "Liquidez", q: "¿Es fácil retirar el dinero de un CDT antes de su vencimiento?", options: ["Sí, sin penalidad", "No, generalmente debes negociarlo con terceros", "Sí, pero solo los fines de semana", "No, el dinero desaparece"], answer: 1 }
+            ],
+            normal: [
+                { topic: "Bonos", q: "¿Cuál es la diferencia entre un bono cupón cero y uno ordinario?", options: ["El cupón cero no paga interés", "El cupón cero paga todo el interés al vencimiento", "El ordinario no tiene fecha de vencimiento", "El cupón cero solo es para gobiernos"], answer: 1 },
+                { topic: "CDT", q: "¿Cómo afecta la inflación a tu CDT?", options: ["Aumenta la tasa de interés automáticamente", "Reduce el poder adquisitivo de tu rentabilidad real", "No tiene ningún efecto", "Convierte el CDT en renta variable"], answer: 1 },
+                { topic: "Tasas", q: "¿Qué es una tasa Nominal?", options: ["La tasa real después de inflación", "Una tasa de referencia que no incluye capitalización", "La tasa más alta del mercado", "La tasa que aplican los prestamistas informales"], answer: 1 },
+                { topic: "Riesgo", q: "¿Qué es el riesgo de mercado en los bonos?", options: ["Que el emisor no pague", "Que las tasas de interés suban y el precio del bono baje", "Que el banco cierre", "Que te roben el papel físico"], answer: 1 },
+                { topic: "Liquidez", q: "¿Qué es el mercado secundario de renta fija?", options: ["Donde se venden bonos usados antes de su vencimiento", "Un mercado ilegal", "Donde los bancos piden préstamos al gobierno", "Un fondo de emergencia"], answer: 0 }
+            ],
+            dificil: [
+                { topic: "Bonos", q: "Muestra la relación inversa en renta fija:", options: ["A mayor tasa de mercado, mayor precio del bono", "A mayor tasa de mercado, menor precio del bono", "A mayor inflación, menor riesgo de impago", "A menor liquidez, menor rendimiento exigido"], answer: 1 },
+                { topic: "CDT", q: "Para comparar un CDT en Tasa Nominal Mensual vs uno en Efectiva Anual, debes:", options: ["Sumar los meses", "Restar la inflación a la nominal", "Convertir ambas a la misma base matemática", "Elegir la nominal porque el número siempre es mayor"], answer: 2 },
+                { topic: "Tasas", q: "¿Qué expresa la Ecuación de Fisher en renta fija?", options: ["Riesgo = Retorno", "Tasa Real ≈ Tasa Nominal - Inflación", "Tasa Efectiva = Tasa Nominal * Días", "Precio del Bono = Cupón / Duración"], answer: 1 },
+                { topic: "Riesgo", q: "¿Qué mide la 'Duración de Macaulay' en un bono?", options: ["Los días exactos hasta el vencimiento legal", "La probabilidad de default del emisor", "El tiempo promedio ponderado para recibir los flujos de caja", "El margen de ganancia del corredor de bolsa"], answer: 2 },
+                { topic: "Liquidez", q: "¿Cómo impacta un alto 'bid-ask spread' en la liquidez de un bono?", options: ["Indica alta liquidez y facilidad de venta", "Indica baja liquidez y mayores costos de transacción", "Garantiza que el emisor pagará a tiempo", "No afecta la negociación secundaria"], answer: 1 }
+            ]
+        };
+
+        /* --- ESTADO DEL JUEGO --- */
+        let currentDifficulty = '';
+        let scrollsRead = 0;
+        let correctAnswers = 0;
+        let playerPos = { x: 385, y: 500 };
+        let isFrozen = false;
+        let doorUnlocked = false;
+        let activeScrollId = null;
+
+        /* --- ADAPTACIÓN RESPONSIVA (SCALING) --- */
+        function resizeGame() {
+            const container = document.getElementById('viewport-container');
+            // Calculamos el espacio disponible
+            const winWidth = window.innerWidth;
+            const winHeight = window.innerHeight;
+
+            // Relación requerida por nuestro mapa (800x600)
+            let scaleX = winWidth / 850; // Margen horizontal
+            let scaleY = winHeight / 650; // Margen vertical
+            let scale = Math.min(scaleX, scaleY);
+
+            // Evitamos escalar más del 100% en pantallas grandes
+            if (scale > 1) scale = 1;
+
+            container.style.transform = `scale(${scale})`;
+        }
+        window.addEventListener('resize', resizeGame);
+        resizeGame(); // Llamada inicial
+
+        const playerEl = document.getElementById('player');
+        const doorEl = document.getElementById('door');
+        const worldEl = document.getElementById('world-floor');
+
+        /* --- INICIO DEL JUEGO --- */
+        function startGame(diff) {
+            currentDifficulty = diff;
+            document.getElementById('main-menu').classList.add('hidden');
+            document.getElementById('hud').classList.remove('hidden');
+            document.getElementById('viewport-container').classList.remove('hidden');
+
+            // Mostrar D-Pad si estamos en móvil
+            if (window.innerWidth <= 850) {
+                document.getElementById('mobile-controls').classList.remove('hidden');
+            }
+
+            document.getElementById('hud-diff').innerText = `Dificultad: ${diff.toUpperCase()}`;
+
+            generateScrolls();
+            updateHUD();
+            gameLoop();
+        }
+
+        let scrollsData = [];
+        function generateScrolls() {
+            const positions = [
+                { x: 100, y: 150 }, { x: 650, y: 150 },
+                { x: 200, y: 400 }, { x: 600, y: 400 },
+                { x: 400, y: 250 }
+            ];
+            const questions = questionBank[currentDifficulty];
+
+            positions.forEach((pos, index) => {
+                let el = document.createElement('div');
+                el.className = 'scroll entity';
+                el.id = `scroll-${index}`;
+                el.style.left = `${pos.x}px`;
+                el.style.top = `${pos.y}px`;
+                worldEl.appendChild(el);
+
+                scrollsData.push({
+                    id: el.id, x: pos.x, y: pos.y, qData: questions[index], active: true
+                });
+            });
+        }
+
+        /* --- CONTROLES MÓVILES Y TECLADO --- */
+        const keys = { w: false, a: false, s: false, d: false };
+
+        // Teclado
+        document.addEventListener('keydown', (e) => {
+            let key = e.key.toLowerCase();
+            if (key === 'w' || key === 'arrowup') keys.w = true;
+            if (key === 'a' || key === 'arrowleft') keys.a = true;
+            if (key === 's' || key === 'arrowdown') keys.s = true;
+            if (key === 'd' || key === 'arrowright') keys.d = true;
+        });
+        document.addEventListener('keyup', (e) => {
+            let key = e.key.toLowerCase();
+            if (key === 'w' || key === 'arrowup') keys.w = false;
+            if (key === 'a' || key === 'arrowleft') keys.a = false;
+            if (key === 's' || key === 'arrowdown') keys.s = false;
+            if (key === 'd' || key === 'arrowright') keys.d = false;
+        });
+
+        // Eventos táctiles (D-pad)
+        function bindDpad(btnId, keyMap) {
+            const btn = document.getElementById(btnId);
+            btn.addEventListener('touchstart', (e) => { e.preventDefault(); keys[keyMap] = true; });
+            btn.addEventListener('touchend', (e) => { e.preventDefault(); keys[keyMap] = false; });
+            btn.addEventListener('mousedown', (e) => { e.preventDefault(); keys[keyMap] = true; });
+            btn.addEventListener('mouseup', (e) => { e.preventDefault(); keys[keyMap] = false; });
+            btn.addEventListener('mouseleave', (e) => { e.preventDefault(); keys[keyMap] = false; });
+        }
+        bindDpad('btn-up', 'w');
+        bindDpad('btn-left', 'a');
+        bindDpad('btn-down', 's');
+        bindDpad('btn-right', 'd');
+
+        /* --- BUCLE DEL JUEGO Y COLISIONES --- */
+        function gameLoop() {
+            if (!isFrozen) {
+                let speed = 5;
+                if (keys.w && playerPos.y > 0) playerPos.y -= speed;
+                if (keys.s && playerPos.y < 550) playerPos.y += speed;
+                if (keys.a && playerPos.x > 0) playerPos.x -= speed;
+                if (keys.d && playerPos.x < 770) playerPos.x += speed;
+
+                playerEl.style.left = `${playerPos.x}px`;
+                playerEl.style.top = `${playerPos.y}px`;
+
+                checkCollisions();
+            }
+            requestAnimationFrame(gameLoop);
+        }
+
+        function checkCollisions() {
+            scrollsData.forEach(scroll => {
+                if (scroll.active) {
+                    let dx = playerPos.x - scroll.x;
+                    let dy = playerPos.y - scroll.y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 30) { openQuiz(scroll); }
+                }
+            });
+
+            let doorDistX = playerPos.x - 360;
+            let doorDistY = playerPos.y - 20;
+            if (Math.abs(doorDistX) < 40 && Math.abs(doorDistY) < 40 && doorUnlocked) {
+                endGame(true);
+            }
+        }
+
+        /* --- LÓGICA DEL QUIZ --- */
+        function openQuiz(scroll) {
+            isFrozen = true;
+            scroll.active = false;
+            activeScrollId = scroll.id;
+
+            document.getElementById('quiz-topic').innerText = `Pergamino: ${scroll.qData.topic}`;
+            document.getElementById('quiz-question').innerText = scroll.qData.q;
+
+            let optionsHtml = '';
+            scroll.qData.options.forEach((opt, idx) => {
+                optionsHtml += `<button class="option-btn" onclick="submitAnswer(${idx}, ${scroll.qData.answer})">${opt}</button>`;
+            });
+            document.getElementById('quiz-options').innerHTML = optionsHtml;
+
+            document.getElementById('quiz-modal').classList.remove('hidden');
+            document.getElementById('mobile-controls').style.display = 'none'; // Ocultar D-pad al responder
+        }
+
+        function submitAnswer(selectedIdx, correctIdx) {
+            scrollsRead++;
+            document.getElementById(activeScrollId).style.display = 'none';
+
+            if (selectedIdx === correctIdx) correctAnswers++;
+
+            updateHUD();
+            document.getElementById('quiz-modal').classList.add('hidden');
+
+            if (scrollsRead === 5) {
+                if (correctAnswers >= 3) {
+                    doorUnlocked = true;
+                    doorEl.style.backgroundColor = 'var(--door-open)';
+                    doorEl.style.boxShadow = '0 0 30px var(--door-open)';
+                    alert("SISTEMA: La puerta se ha desbloqueado. Escapa.");
+                    isFrozen = false;
+                    if (window.innerWidth <= 850) document.getElementById('mobile-controls').style.display = 'grid';
+                } else {
+                    endGame(false);
+                }
+            } else {
+                playerPos.y += 10;
+                isFrozen = false;
+                if (window.innerWidth <= 850) document.getElementById('mobile-controls').style.display = 'grid';
+            }
+        }
+
+        function updateHUD() {
+            document.getElementById('hud-scrolls').innerText = `Pergaminos: ${scrollsRead}/5`;
+            document.getElementById('hud-score').innerText = `Aciertos: ${correctAnswers}/3`;
+            if (correctAnswers >= 3) {
+                document.getElementById('hud-score').style.color = "var(--neon-cyan)";
+            }
+        }
+
+        /* --- PANTALLA DE RESULTADOS --- */
+        function endGame(isWin) {
+            isFrozen = true;
+            document.getElementById('viewport-container').classList.add('hidden');
+            document.getElementById('hud').classList.add('hidden');
+            document.getElementById('mobile-controls').classList.add('hidden');
+            document.getElementById('end-screen').classList.remove('hidden');
+
+            const endTitle = document.getElementById('end-title');
+            const endNarrative = document.getElementById('end-narrative');
+            const wrongAnswers = scrollsRead - correctAnswers;
+            const percent = Math.round((correctAnswers / 5) * 100);
+
+            if (isWin) {
+                endTitle.innerText = "¡ESCAPE EXITOSO!";
+                endTitle.style.color = "var(--neon-cyan)";
+                endNarrative.innerText = "El gremio aprueba tu gestión. La bóveda te ha dejado libre con los activos intactos.";
+            } else {
+                endTitle.innerText = "SISTEMA BLOQUEADO";
+                endTitle.style.color = "red";
+                endNarrative.innerText = "Has provocado un default catastrófico. Te quedarás en la oscuridad fiscal para siempre.";
+            }
+
+            document.getElementById('stat-diff').innerText = currentDifficulty.toUpperCase();
+            document.getElementById('stat-correct').innerText = correctAnswers;
+            document.getElementById('stat-wrong').innerText = wrongAnswers;
+            document.getElementById('stat-percent').innerText = percent;
+        }
+    </script>
 
 </body>
+
 </html>
